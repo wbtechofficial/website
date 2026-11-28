@@ -190,7 +190,6 @@ export function useScreenLoaderAnimation(onComplete?: () => void) {
     return () => {
       tl.kill();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return {

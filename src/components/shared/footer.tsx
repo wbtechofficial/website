@@ -12,7 +12,6 @@ export function Footer() {
             <div>
               {/* Always Light Logo for Dark Footer */}
               <Link href="/" className="inline-block group">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand-logo/west-bengal-tech-full-light.svg"
                   alt="westbengal.tech"
@@ -22,8 +21,9 @@ export function Footer() {
 
               <p className="mt-4 text-xs sm:text-sm text-ice/60 leading-relaxed max-w-sm font-normal">
                 An open digital community unifying West Bengal&apos;s
-                engineering talent. Discover deep-tech startups, explore regional
-                open-source projects, and connect with technology opportunities.
+                engineering talent. Discover deep-tech startups, explore
+                regional open-source projects, and connect with technology
+                opportunities.
               </p>
 
               {/* Community Location & Sponsorship Pill */}
