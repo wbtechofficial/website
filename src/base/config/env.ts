@@ -10,7 +10,7 @@ const envSchema = z.object({
   SUPABASE_PUBLISHABLE_KEY: z
     .string()
     .min(1, "SUPABASE_PUBLISHABLE_KEY is required"),
-  RESEND_KEY: z.string().min(1, "RESEND_KEY is required"),
+  RESEND_KEY: z.string().min(1, "RESEND_KEY is required").optional(),
 });
 
 const parsed = envSchema.safeParse({
