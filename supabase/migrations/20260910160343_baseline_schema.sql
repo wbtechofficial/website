@@ -34,3 +34,62 @@ create table public.profiles (
     )
   )
 ) TABLESPACE pg_default;
+
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow public profile onboarding insert" ON public.profiles;
+CREATE POLICY "Allow public profile onboarding insert"
+  ON public.profiles
+  FOR INSERT
+  TO anon, authenticated
+  WITH CHECK (true);
+
+CREATE OR REPLACE FUNCTION public.get_registered_user_count()
+RETURNS bigint
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT count(*)::bigint FROM public.profiles;
+$$;
+
+CREATE OR REPLACE FUNCTION public.check_profile_email_exists(check_email text)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.profiles
+    WHERE email = check_email
+  );
+$$;
+
+CREATE OR REPLACE FUNCTION public.check_profile_phone_exists(check_phone text)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.profiles
+    WHERE contact_number = check_phone
+  );
+$$;
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+REVOKE SELECT ON TABLE public.profiles FROM anon, authenticated;
+GRANT INSERT ON TABLE public.profiles TO anon, authenticated;
+GRANT ALL ON TABLE public.profiles TO service_role;
+
+REVOKE ALL ON FUNCTION public.get_registered_user_count() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.check_profile_email_exists(text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.check_profile_phone_exists(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_registered_user_count() TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.check_profile_email_exists(text) TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.check_profile_phone_exists(text) TO anon, authenticated, service_role;

@@ -68,16 +68,10 @@ export async function joinCommunityAction(data: OnboardingFormData) {
     { data: existingEmail, error: emailCheckError },
     { data: existingPhone, error: phoneCheckError },
   ] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("email")
-      .eq("email", email)
-      .maybeSingle(),
-    supabase
-      .from("profiles")
-      .select("contact_number")
-      .eq("contact_number", contactNumber)
-      .maybeSingle(),
+    supabase.rpc("check_profile_email_exists", { check_email: email }),
+    supabase.rpc("check_profile_phone_exists", {
+      check_phone: contactNumber,
+    }),
   ]);
 
   if (emailCheckError) {
@@ -85,7 +79,7 @@ export async function joinCommunityAction(data: OnboardingFormData) {
     throw new Error("Database lookup failed during validation checks.");
   }
 
-  if (existingEmail) {
+  if (existingEmail === true) {
     throw new OnboardingConflictError(
       "This email is already registered.",
       "email",
@@ -97,7 +91,7 @@ export async function joinCommunityAction(data: OnboardingFormData) {
     throw new Error("Database lookup failed during validation checks.");
   }
 
-  if (existingPhone) {
+  if (existingPhone === true) {
     throw new OnboardingConflictError(
       "This phone number is already registered.",
       "contactNumber",
@@ -150,17 +144,8 @@ export async function getRegisteredUserCountAction(): Promise<number> {
     if (!rpcError && typeof rpcCount === "number") {
       return rpcCount;
     }
-
-    const { count, error } = await supabase
-      .from("profiles")
-      .select("*", { count: "exact", head: true });
-
-    if (error) {
-      console.error("Supabase count query error:", error);
-      return 0;
-    }
-
-    return count ?? 0;
+    console.error("Supabase count RPC error:", rpcError);
+    return 0;
   } catch (error) {
     console.error("Unexpected error in getRegisteredUserCountAction:", error);
     return 0;

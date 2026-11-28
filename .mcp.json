@@ -4,8 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-      "-y",
-      "@supabase/mcp-server-supabase@0.21.0",
+        "@supabase/mcp-server-supabase@0.21.0",
         "--project-ref=${SUPABASE_PROJECT_REF}"
       ],
       "env": {
