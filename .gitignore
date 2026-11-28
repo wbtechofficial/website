@@ -45,3 +45,4 @@ yarn-error.log*
 next-env.d.ts
 
 docs/agents
+.scratch/wbt-platform/issues
