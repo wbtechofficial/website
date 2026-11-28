@@ -105,6 +105,37 @@ Once connected, your IDE or CLI agent can assist with:
 
 ---
 
+## 🔄 Pulling & Syncing Database Migrations
+
+If the remote Supabase database schema changes (for example, tables, columns, RPCs, or RLS policies are updated in the Supabase Dashboard), sync those changes into `supabase/migrations/` using the Supabase CLI:
+
+### 1. Link Your Project (One-Time Setup)
+```bash
+pnpm exec supabase login
+pnpm exec supabase link --project-ref <SUPABASE_PROJECT_REF>
+```
+
+### 2. Pull the Latest Remote Schema Changes
+```bash
+pnpm exec supabase db pull
+```
+This inspects the remote database and generates a new timestamped migration file under `supabase/migrations/` capturing any schema drift. Review the generated SQL and commit it to Git.
+
+> **Tip:** If `supabase db pull` reports migration history mismatches, check remote vs. local history with `pnpm exec supabase migration list`.
+
+### 3. Other Useful Migration Commands
+- **Check schema differences** before pulling/pushing:
+  ```bash
+  pnpm exec supabase db diff --linked
+  ```
+- **Push local migrations** to the linked remote project:
+  ```bash
+  pnpm exec supabase db push
+  ```
+- **Verify live objects with MCP:** After pulling, ask your IDE/CLI agent (via the read-only Supabase MCP server) to inspect updated tables, indexes, functions, and RLS policies.
+
+---
+
 ## 🤝 How to Contribute
 
 We welcome and appreciate all contributions! Whether you're fixing a typo, improving documentation, adding new features, or submitting your own open-source project — every pull request helps.
