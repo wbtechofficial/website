@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Sun, Laptop, Check } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useIsMounted } from "@/hooks/use-is-mounted";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,11 +15,7 @@ import { cn } from "@/lib/utils";
 
 export function ThemeToggleDropdown() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsMounted();
 
   return (
     <DropdownMenu>

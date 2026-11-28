@@ -166,7 +166,10 @@ export function useScreenLoaderAnimation(onComplete?: () => void) {
   const dividerRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const refs: WbtIntroRefs = {

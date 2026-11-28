@@ -2,18 +2,11 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Code2,
-  Users,
-  Rocket,
-  Briefcase,
-  Terminal,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Terminal } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { OnboardingForm } from "@/@module/home/components/onboarding-form";
 import { CommunityCounter } from "@/@module/home/components/community-counter";
+import { JoinCommunityButton } from "@/@module/home/components/join-community-button";
 import { onboardingService } from "@/@module/home/services/onboarding";
 import type { OnboardingFormData } from "@/@module/home/schemas/onboarding.schema";
 import { toast } from "@/components/ui/toast";
@@ -106,95 +99,10 @@ export function HeroSection() {
 
         {/* Action Buttons Centered */}
         <div className="flex flex-wrap items-center justify-center gap-4 mt-8 w-full">
-          <Button
-            onClick={() => setIsOpen(true)}
-            className="h-11 rounded-none px-8 font-semibold text-white text-xs sm:text-sm shadow-sm hover:shadow-md transition-all gap-2 group cursor-pointer inline-flex items-center justify-center"
-          >
-            <span>Join the Community</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Button>
-
-          {/* <a
-            href="#developers"
-            className="h-11 flex items-center justify-center gap-2 border border-border bg-card/40 hover:bg-muted/40 backdrop-blur-xs rounded-none px-8 font-semibold text-xs sm:text-sm transition-all duration-200 select-none cursor-pointer"
-          >
-            <span>Explore Projects</span>
-            <Code2 className="h-4 w-4 text-primary" />
-          </a> */}
+          <JoinCommunityButton onClick={() => setIsOpen(true)} />
         </div>
 
         <CommunityCounter refreshKey={countRefreshKey} />
-
-        {/* Metrics Grid to Fill Whitespace */}
-        {/* <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto mt-16 sm:mt-24 w-full">
-          <div className="group rounded-none border border-border/60 bg-card/50 backdrop-blur-md p-5 shadow-xs flex flex-col justify-between items-start text-left hover:border-primary/50 hover:shadow-sm transition-all duration-300">
-            <div className="h-10 w-10 rounded-none bg-primary/10 text-primary flex items-center justify-center border border-primary/20 transition-transform group-hover:scale-105">
-              <Users className="h-5 w-5" />
-            </div>
-            <div className="mt-4">
-              <p className="text-xl font-extrabold text-foreground tracking-tight">
-                1,200+
-              </p>
-              <p className="text-xs font-bold text-foreground/80 mt-1">
-                Regional Builders
-              </p>
-              <p className="text-[10px] text-muted-foreground mt-0.5 leading-normal">
-                Engineers in Salt Lake, New Town & Siliguri
-              </p>
-            </div>
-          </div>
-
-          <div className="group rounded-none border border-border/60 bg-card/50 backdrop-blur-md p-5 shadow-xs flex flex-col justify-between items-start text-left hover:border-coral/50 hover:shadow-sm transition-all duration-300">
-            <div className="h-10 w-10 rounded-none bg-coral/10 text-coral flex items-center justify-center border border-coral/20 transition-transform group-hover:scale-105">
-              <Code2 className="h-5 w-5" />
-            </div>
-            <div className="mt-4">
-              <p className="text-xl font-extrabold text-foreground tracking-tight">
-                35+
-              </p>
-              <p className="text-xs font-bold text-foreground/80 mt-1">
-                Open Source Repos
-              </p>
-              <p className="text-[10px] text-muted-foreground mt-0.5 leading-normal">
-                Libraries built by local developers
-              </p>
-            </div>
-          </div>
-
-          <div className="group rounded-none border border-border/60 bg-card/50 backdrop-blur-md p-5 shadow-xs flex flex-col justify-between items-start text-left hover:border-primary/50 hover:shadow-sm transition-all duration-300">
-            <div className="h-10 w-10 rounded-none bg-primary/10 text-primary flex items-center justify-center border border-primary/20 transition-transform group-hover:scale-105">
-              <Rocket className="h-5 w-5" />
-            </div>
-            <div className="mt-4">
-              <p className="text-xl font-extrabold text-foreground tracking-tight">
-                25+
-              </p>
-              <p className="text-xs font-bold text-foreground/80 mt-1">
-                Bengal Startups
-              </p>
-              <p className="text-[10px] text-muted-foreground mt-0.5 leading-normal">
-                Spotlighting regional tech pioneers
-              </p>
-            </div>
-          </div>
-
-          <div className="group rounded-none border border-border/60 bg-card/50 backdrop-blur-md p-5 shadow-xs flex flex-col justify-between items-start text-left hover:border-coral/50 hover:shadow-sm transition-all duration-300">
-            <div className="h-10 w-10 rounded-none bg-coral/10 text-coral flex items-center justify-center border border-coral/20 transition-transform group-hover:scale-105">
-              <Briefcase className="h-5 w-5" />
-            </div>
-            <div className="mt-4">
-              <p className="text-xl font-extrabold text-foreground tracking-tight">
-                40+
-              </p>
-              <p className="text-xs font-bold text-foreground/80 mt-1">
-                Direct Tech Jobs
-              </p>
-              <p className="text-[10px] text-muted-foreground mt-0.5 leading-normal">
-                Verified frontend, AI & cloud roles
-              </p>
-            </div>
-          </div>
-        </div> */}
       </div>
 
       {/* Profile Onboarding Modal Popup */}

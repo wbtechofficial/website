@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import ScreenLoader from "@/components/custom/screen-loader";
+import { useIsMounted } from "@/hooks/use-is-mounted";
 import { cn } from "@/lib/utils";
 
 interface ScreenLoaderContextType {
@@ -19,19 +20,17 @@ export function ScreenLoaderProvider({
   children: React.ReactNode;
 }) {
   const [isLoading, setIsLoading] = useState(true);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useIsMounted();
   const [showDOM, setShowDOM] = useState(true);
 
   const [childrenMounted, setChildrenMounted] = useState(false);
   const [childrenFadeClass, setChildrenFadeClass] = useState("opacity-0");
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
     if (!isLoading) {
-      setChildrenMounted(true);
+      const mountFrame = requestAnimationFrame(() => {
+        setChildrenMounted(true);
+      });
       const childrenFadeTimer = setTimeout(() => {
         setChildrenFadeClass("opacity-100");
       }, 50);
@@ -41,14 +40,21 @@ export function ScreenLoaderProvider({
       }, 500);
 
       return () => {
+        cancelAnimationFrame(mountFrame);
         clearTimeout(childrenFadeTimer);
         clearTimeout(loaderDomTimer);
       };
-    } else {
+    }
+
+    const resetFrame = requestAnimationFrame(() => {
       setShowDOM(true);
       setChildrenMounted(false);
       setChildrenFadeClass("opacity-0");
-    }
+    });
+
+    return () => {
+      cancelAnimationFrame(resetFrame);
+    };
   }, [isLoading]);
 
   const shouldRenderChildren = !isMounted || childrenMounted;

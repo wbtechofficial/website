@@ -1,4 +1,4 @@
-import { ReactNode, useState, useEffect } from "react";
+import { ReactNode, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
@@ -28,15 +28,14 @@ export default function FormInputField({
   ...props
 }: FormInputFieldProps) {
   const isInvalid = !!error;
-  const [charCount, setCharCount] = useState(0);
-
-  useEffect(() => {
-    const val = value ?? defaultValue ?? "";
-    setCharCount(val.toString().length);
-  }, [value, defaultValue]);
+  const [uncontrolledCount, setUncontrolledCount] = useState(
+    () => (defaultValue ?? "").toString().length,
+  );
+  const charCount =
+    value !== undefined ? value.toString().length : uncontrolledCount;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCharCount(e.target.value.length);
+    setUncontrolledCount(e.target.value.length);
     if (onChange) {
       onChange(e);
     }

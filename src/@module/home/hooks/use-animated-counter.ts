@@ -28,8 +28,15 @@ export function useAnimatedCounter(
 
     if (prefersReducedMotion || duration <= 0) {
       currentRef.current = targetValue;
-      setDisplayValue(targetValue);
-      return;
+      frameRef.current = requestAnimationFrame(() => {
+        setDisplayValue(targetValue);
+        frameRef.current = null;
+      });
+      return () => {
+        if (frameRef.current !== null) {
+          cancelAnimationFrame(frameRef.current);
+        }
+      };
     }
 
     const startValue = currentRef.current;

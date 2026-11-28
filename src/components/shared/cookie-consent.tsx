@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { X, ShieldCheck, Cookie, Settings2 } from "lucide-react";
+import { X, ShieldCheck, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -44,18 +44,30 @@ export function CookieConsent({
   });
 
   useEffect(() => {
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
     try {
       const saved = localStorage.getItem(storageKey);
       if (saved) {
-        setPreferences(JSON.parse(saved));
+        const parsed = JSON.parse(saved) as CookiePreferences;
+        queueMicrotask(() => {
+          if (!cancelled) setPreferences(parsed);
+        });
       } else {
         // Show banner if no saved preferences exist
-        const timer = setTimeout(() => setIsOpen(true), 800);
-        return () => clearTimeout(timer);
+        timer = setTimeout(() => setIsOpen(true), 800);
       }
     } catch {
-      setIsOpen(true);
+      queueMicrotask(() => {
+        if (!cancelled) setIsOpen(true);
+      });
     }
+
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
   }, [storageKey]);
 
   // Listen for custom event to reopen preferences from anywhere (e.g. Footer)

@@ -64,11 +64,21 @@ export async function joinCommunityAction(data: OnboardingFormData) {
 
   const supabase = await createClient();
 
-  const { data: existingEmail, error: emailCheckError } = await supabase
-    .from("profiles")
-    .select("email")
-    .eq("email", email)
-    .maybeSingle();
+  const [
+    { data: existingEmail, error: emailCheckError },
+    { data: existingPhone, error: phoneCheckError },
+  ] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("email")
+      .eq("email", email)
+      .maybeSingle(),
+    supabase
+      .from("profiles")
+      .select("contact_number")
+      .eq("contact_number", contactNumber)
+      .maybeSingle(),
+  ]);
 
   if (emailCheckError) {
     console.error("Supabase email query error:", emailCheckError);
@@ -81,12 +91,6 @@ export async function joinCommunityAction(data: OnboardingFormData) {
       "email",
     );
   }
-
-  const { data: existingPhone, error: phoneCheckError } = await supabase
-    .from("profiles")
-    .select("contact_number")
-    .eq("contact_number", contactNumber)
-    .maybeSingle();
 
   if (phoneCheckError) {
     console.error("Supabase contact query error:", phoneCheckError);
