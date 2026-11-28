@@ -1,20 +1,13 @@
-"use client";
-
-import { Badge } from "@/components/ui/badge";
 import {
-  Calendar,
-  Code2,
   GitBranch,
-  Heart,
   Lightbulb,
-  MapPin,
   MessageCircle,
   ShieldCheck,
-  Target,
   Terminal,
   Users,
   Zap,
 } from "lucide-react";
+import { JoinCommunityButton } from "@/@module/home/components/join-community-button";
 
 export function DevelopersSection() {
   return (
@@ -31,7 +24,7 @@ export function DevelopersSection() {
           <span className="font-mono text-[11px]">westbengal.tech // for developers & builders</span>
         </div>
         <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
-          A Home Built for <span className="text-primary">Bengal's Technologists</span>, Developers & Builders.
+          A Home Built for <span className="text-primary">Bengal&apos;s Technologists</span>, Developers & Builders.
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Connecting engineers, self-taught coders, and innovators across Bengal to share knowledge, collaborate on open-source, and grow together.
@@ -76,7 +69,7 @@ export function DevelopersSection() {
               </span>
             </div>
             <h3 className="mt-4 font-heading text-base font-bold tracking-tight text-foreground group-hover:text-coral transition-colors">
-              Unifying Bengal's Tech Scene
+              Unifying Bengal&apos;s Tech Scene
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               Breaking regional silos to build an open, collaborative ecosystem where local software engineering talent gets spotlighted.
@@ -179,12 +172,11 @@ export function DevelopersSection() {
             </p>
           </div>
           <div className="mt-5 pt-3.5 border-t border-white/15 flex flex-col gap-2.5">
-            <button
-              onClick={() => window.dispatchEvent(new Event("open-onboarding"))}
-              className="w-full py-2.5 bg-white text-[#072049] hover:bg-white/90 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-sm hover:shadow-md"
-            >
-              Create Profile
-            </button>
+            <JoinCommunityButton
+              label="Create Profile"
+              showArrow={false}
+              className="h-auto w-full py-2.5 px-4 bg-white text-[#072049] hover:bg-white/90 font-bold text-xs rounded-xl"
+            />
             <span className="text-[10px] text-white/70 text-center font-mono">No entry fee • Zero gatekeeping</span>
           </div>
         </div>
