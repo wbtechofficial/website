@@ -166,7 +166,10 @@ export function useScreenLoaderAnimation(onComplete?: () => void) {
   const dividerRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const refs: WbtIntroRefs = {
@@ -187,7 +190,6 @@ export function useScreenLoaderAnimation(onComplete?: () => void) {
     return () => {
       tl.kill();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return {

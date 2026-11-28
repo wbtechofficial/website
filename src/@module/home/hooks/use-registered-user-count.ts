@@ -39,7 +39,10 @@ export function useRegisteredUserCount(
 
   // Fetch when mounted or when refreshKey changes
   useEffect(() => {
-    void fetchCount();
+    const timer = setTimeout(() => {
+      void fetchCount();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchCount, refreshKey]);
 
   // Handle visibility-aware polling

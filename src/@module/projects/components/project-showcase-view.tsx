@@ -53,7 +53,7 @@ export function ProjectShowcaseView({
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   const filteredProjects = useMemo(() => {
-    let result = initialProjects.filter((item) => {
+    const result = initialProjects.filter((item) => {
       const matchesCategory =
         activeCategory === "all" || item.category === activeCategory;
 

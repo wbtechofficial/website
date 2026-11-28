@@ -64,8 +64,8 @@ npm install
 pnpm install
 ```
 ### 3. .env Setup
-- Create a `.env` at the root of the folder and copy the template from `example.env` and paste it in `.env` 
-- Go to supabase and create a new project, choose **Supabase client library** and paste the keys in `.env` file
+- Create a `.env` at the root of the folder and copy the template from `.env.example` into `.env`.
+- Go to Supabase and copy your project's URL and Publishable Key into `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
 
 ### 4. Start the Development Server
 ```bash
@@ -74,11 +74,65 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the application live.
 
-### 4. Build for Production
+### 5. Build for Production
 ```bash
 npm run build
 npm run start
 ```
+
+---
+
+## 🗄️ Supabase MCP Setup
+
+This repository includes pre-configured, version-controlled configs for the official `@supabase/mcp-server-supabase` server (`.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`) so IDEs and CLI agents can connect to Supabase out of the box.
+
+### 1. Authentication & Environment Variables
+1. Generate a Personal Access Token (PAT) in the [Supabase Dashboard](https://supabase.com/dashboard/account/tokens).
+2. Set the following variables in your local environment or `.env` (never commit real tokens):
+   - `SUPABASE_PROJECT_REF` — Your Supabase project reference ID (e.g., from `https://<ref>.supabase.co`).
+   - `SUPABASE_ACCESS_TOKEN` — Your Supabase Personal Access Token (`sbp_...`).
+
+### 2. Safe Defaults (`--read-only`)
+All committed MCP configs enable `--read-only` and scope access via `--project-ref` by default to prevent accidental schema or data mutations.
+- **To enable write operations locally** (such as applying migrations), override the config locally in an ignored `.mcp.local.json` or temporarily remove `--read-only` without committing the change.
+
+### 3. Common Workflows
+Once connected, your IDE or CLI agent can assist with:
+- **Schema Inspection**: List tables, columns, constraints, indexes, and RLS policies.
+- **Read-Only Querying**: Run `SELECT` queries and `EXPLAIN` plans against the database.
+- **Logs & Diagnostics**: Inspect Postgres, Auth, and API logs for debugging.
+- **Migration Management**: Review and validate migrations under `supabase/migrations/`.
+
+---
+
+## 🔄 Pulling & Syncing Database Migrations
+
+If the remote Supabase database schema changes (for example, tables, columns, RPCs, or RLS policies are updated in the Supabase Dashboard), sync those changes into `supabase/migrations/` using the Supabase CLI:
+
+### 1. Link Your Project (One-Time Setup)
+```bash
+pnpm exec supabase login
+pnpm exec supabase link --project-ref <SUPABASE_PROJECT_REF>
+```
+
+### 2. Pull the Latest Remote Schema Changes
+```bash
+pnpm exec supabase db pull
+```
+This inspects the remote database and generates a new timestamped migration file under `supabase/migrations/` capturing any schema drift. Review the generated SQL and commit it to Git.
+
+> **Tip:** If `supabase db pull` reports migration history mismatches, check remote vs. local history with `pnpm exec supabase migration list`.
+
+### 3. Other Useful Migration Commands
+- **Check schema differences** before pulling/pushing:
+  ```bash
+  pnpm exec supabase db diff --linked
+  ```
+- **Push local migrations** to the linked remote project:
+  ```bash
+  pnpm exec supabase db push
+  ```
+- **Verify live objects with MCP:** After pulling, ask your IDE/CLI agent (via the read-only Supabase MCP server) to inspect updated tables, indexes, functions, and RLS policies.
 
 ---
 
