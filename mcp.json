@@ -10,6 +10,13 @@
       "env": {
         "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
       }
+    },
+    "drizzle": {
+      "command": "npx",
+      "args": ["--no-install", "drizzle-kit", "mcp"]
+    },
+    "better-auth": {
+      "url": "https://mcp.better-auth.com/mcp"
     }
   }
 }
