@@ -1,6 +1,7 @@
 import { BrandLogo } from "@/components/custom/brand-logo";
 import { ThemeToggleDropdown } from "@/components/custom/theme-toggle-dropdown";
 import { SocialIcon } from "@/components/custom/social-icon";
+import { UserMenu } from "@/components/auth/user-menu";
 
 export function Navbar() {
   return (
@@ -25,6 +26,8 @@ export function Navbar() {
           </a>
 
           <ThemeToggleDropdown />
+
+          <UserMenu />
         </div>
       </div>
     </header>
